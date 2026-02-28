@@ -1,26 +1,37 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import './App.css';
 import inventoryData from './assets/inventory.json';
 import Header from './Header';
+import Footer from './Footer';
 import ProductList from './ProductList';
-import ProductCard from './ProductCard';
 
 function App() {
-  const [inventory, setInventory] = useState(inventoryData.inventory);
+  const [inventory, setInventory] = useState([]);
+  const [cart, setCart] = useState([]);
 
-  function promoteItem() {
-    return (
-      <ProductCard
-        baseName="Limited Edition Tee!"
-        baseDescription="Special limited edition neon green shirt with a metallic Code the Dream Logo shinier than the latest front-end framework! Signed by the legendary Frank!"
-      />
-    );
+  useEffect(() => {
+    setInventory([...inventoryData.inventory]);
+  }, []);
+
+  function handleAddItemToCart(id) {
+    const target = inventory.find((item) => item.id === id);
+    if (!target) {
+      console.error('cart error: item not found');
+      return;
+    }
+    const cartItem = { ...target, cartItemId: Date.now() };
+    console.log(cartItem);
+    setCart([...cart, cartItem]);
   }
 
   return (
     <main>
-      <Header />
-      <ProductList inventory={inventory}>{promoteItem()}</ProductList>
+      <Header cart={cart} />
+      <ProductList
+        inventory={inventory}
+        handleAddItemToCart={handleAddItemToCart}
+      />
+      <Footer />
     </main>
   );
 }
