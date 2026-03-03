@@ -15,11 +15,15 @@ function Cart({ cart, handleCloseCart }) {
           <ul className="cartList">
             {cart.map((item) => {
               return (
-                <li className="cartListItem" key={item.cartItemId}>
+                <li className="cartListItem" key={item.id}>
                   <img src={placeholder} alt="" />
                   <h2>{item.baseName}</h2>
+                  {item.variantName !== 'Default' ? (
+                    <p>{item.variantName}</p>
+                  ) : null}
                   <div className="cartListItemSubtotal">
-                    <p>${item.price}</p>
+                    <p>Count: {item.itemCount}</p>
+                    <p>Subtotal: ${(item.price * item.itemCount).toFixed(2)}</p>
                   </div>
                 </li>
               );
