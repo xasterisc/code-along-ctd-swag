@@ -53,7 +53,13 @@ function App() {
           inventory={inventory}
           handleAddItemToCart={handleAddItemToCart}
         />
-        {isCartOpen && <Cart cart={cart} handleCloseCart={handleCloseCart} />}
+        {isCartOpen && (
+          <Cart
+            cart={cart}
+            setCart={setCart}
+            handleCloseCart={handleCloseCart}
+          />
+        )}
       </main>
       <Footer />
     </>
